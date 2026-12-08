@@ -49,6 +49,32 @@
   #work .panel { --p-h: 300px; }
   #work .panel .frame__img { object-position: 50% 0%; }
   @media (max-width: 639px) { #work .panel { --p-h: 190px; } }
+
+  /* compact layout: sections size to their content instead of one full screen each */
+  main > :is(section, .section):not(.hero), footer.closing { height: auto !important; min-height: 0 !important; padding: 104px 0 104px; }
+  main > :is(section, .section):not(.hero) > :is(.wrap, .container), footer.closing > .wrap { height: auto; }
+  main > .section.g2 > .wrap { display: block; }
+  main > .section.g2 > .wrap > .group > .grid, main > .section.g2 > .wrap > .grid { margin-top: 0; }
+  main > .section.g2 > .wrap > .grid { margin-top: var(--card-gap); }
+  #work .group .section-head { margin-bottom: 48px; }
+  #studio { padding: 120px 0 !important; }
+  #studio + #work { padding-top: 24px !important; }
+  #pricing .wrap.grid { align-items: center; }
+  #pricing .frame { aspect-ratio: 4 / 3; height: auto; }
+  #preview { background: var(--p-surface); }
+  footer.closing { padding: 72px 0 40px !important; }
+  .hero { height: auto !important; padding-bottom: 72px !important; }
+  .hero .hero-text.hero-split { height: auto; }
+  .hero .hero-split > .hero-visual { height: 620px; }
+  .hero .hero-split > .hero-copy { height: auto; align-self: center; }
+  .hero .hero-split > .hero-copy > .hero-facts { margin-top: 56px; padding-top: 24px; border-top: 1px solid color-mix(in oklab, var(--p-ink) 14%, transparent); }
+  @media (max-width: 1023px) { .hero .hero-split > .hero-visual { height: 420px; } }
+  @media (max-width: 639px) { .hero .hero-split > .hero-visual { height: 300px; } }
+  @media (max-width: 639px) {
+    main > :is(section, .section):not(.hero), footer.closing { padding: 56px 0 56px; }
+    .hero { min-height: 0 !important; padding-bottom: 40px !important; }
+    #studio { padding: 56px 0 !important; }
+  }
   @media (max-width: 1023px) { #pricing .frame { aspect-ratio: 4 / 3; height: auto; margin-top: var(--s-7); } }
 </style>
 </head>
@@ -192,15 +218,8 @@
   </section>
 </main>
 
-<footer class="footer closing footer--dark ground-inverse" id="contact" aria-labelledby="close-h">
+<footer class="footer closing footer--dark ground-inverse" id="contact" aria-label="Footer">
   <div class="wrap">
-    <div class="closing__cta close--type">
-      <div class="section-head">
-        <h2 id="close-h">See your site before you pay</h2>
-        <p>Use the form above, or email skstudioheadquarters@gmail.com with your business name.</p>
-      </div>
-      <a class="btn btn--primary btn--xl btn--wide" href="#preview">Get a preview<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
-    </div>
     <div class="closing__links">
       <div class="grid">
         <div class="span-4 stack-4">
@@ -210,7 +229,7 @@
         <div class="span-2 footer__col"><h3>Work</h3><ul><li><a href="#work">Apps</a></li><li><a href="#work">Games</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Studio</h3><ul><li><a href="#studio">How we work</a></li></ul></div>
         <div class="span-2 footer__col"><h3>Prices</h3><ul><li><a href="#pricing">Sites and care</a></li></ul></div>
-        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#contact">Contact</a></li></ul></div>
+        <div class="span-2 footer__col"><h3>Contact</h3><ul><li><a href="#preview">Preview form</a></li><li><a href="mailto:skstudioheadquarters@gmail.com">Email us</a></li></ul></div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 SK Studio</span>
